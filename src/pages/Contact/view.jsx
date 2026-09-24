@@ -65,7 +65,7 @@ export default function ContactView() {
                         <h4>Disponibilité</h4>
                         <p>
                             Actuellement disponible pour échanger sur des besoins
-                            concrets, une alternance, une mission freelance ou une collaboration.
+                            concrets, un poste d’ingénieur logiciel, une mission freelance ou une collaboration.
                         </p>
                     </div>
                 </div>

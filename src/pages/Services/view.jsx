@@ -8,6 +8,7 @@ import {
     Workflow,
 } from "lucide-react";
 import "./services.css";
+import {engagements} from "../../data/engagements";
 
 const icons = [Code2, Blocks, Workflow, Sparkles, RefreshCw, LifeBuoy];
 
@@ -49,29 +50,24 @@ export default function ServicesView({ services }) {
             </div>
 
             <div className="services__cta">
-                <div>
-                    <p>
-                        Vous avez une idée, un outil à améliorer ou un besoin à clarifier ?
+                <div className="services__cta-intro">
+                    <p>Vous avez une idée, un outil à améliorer ou un besoin à clarifier ?</p>
+                    <p className="services__cta-description">
+                        Au-delà du développement, je construis aussi des projets entrepreneuriaux et associatifs.
                     </p>
-                    <span>
-                        Retrouvez aussi mon univers entrepreneurial avec Novakom.
-                    </span>
+                    <a href="#contact">Discuter du besoin <ArrowUpRight size={18} aria-hidden="true"/></a>
                 </div>
-
-                <div className="services__cta-actions">
-                    <a href="#contact">
-                        Discuter du besoin
-                        <ArrowUpRight size={18} />
-                    </a>
-                    <a
-                        href="https://www.novakom.tech/"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="services__cta-link--ghost"
-                    >
-                        Découvrir Novakom
-                        <ArrowUpRight size={18} />
-                    </a>
+                <div className="services__engagements">
+                    {engagements.map(engagement => (
+                        <div className="services__engagement" key={engagement.name}>
+                            <h3>{engagement.name}</h3>
+                            <p>{engagement.summary}</p>
+                            <a href={engagement.website} target="_blank" rel="noopener noreferrer"
+                               className="services__cta-link--ghost">
+                                Découvrir {engagement.name} <ArrowUpRight size={18} aria-hidden="true"/>
+                            </a>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>

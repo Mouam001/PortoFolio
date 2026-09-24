@@ -188,6 +188,12 @@
         grid-template-columns: 1fr;
     }
 
+    .contact__info,
+    .contact__form {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
     .contact__info {
         position: static;
     }

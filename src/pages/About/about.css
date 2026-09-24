@@ -47,9 +47,8 @@
 
 .projects__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-flow: dense;
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 20px;
 }
 
@@ -66,43 +65,39 @@
 }
 
 .project-card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-3px);
     border-color: rgba(37, 99, 235, 0.22);
     box-shadow: var(--shadow-card-hover);
 }
 
-@media (min-width: 1001px) {
-    .project-card:nth-child(6) {
-        grid-row: span 2;
-    }
-}
-
-.project-card img {
+.project-image {
     width: 100%;
-    height: 190px;
+    height: 170px;
+    display: block;
+    flex-shrink: 0;
     object-fit: cover;
     background: #e2e8f0;
 }
 
 .project-card__content {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     padding: 20px;
 }
 
 .project-card__content h4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.7em;
     margin: 0 0 10px;
     color: #0f172a;
     font-size: 18px;
     font-weight: 800;
     line-height: 1.35;
-}
-
-.project-card__content p {
-    color: var(--color-muted);
-    font-size: 14px;
-    line-height: 1.65;
-    margin: 0;
 }
 
 .project-tags {
@@ -138,13 +133,13 @@
     transform: translateX(3px);
 }
 
-.project-link--disabled {
-    padding: 0;
+.project-link {
+    padding: 8px 0;
 }
 
 @media (max-width: 1000px) {
     .projects__grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -165,4 +160,109 @@
     .projects__grid {
         grid-template-columns: 1fr;
     }
+}
+
+.project-image--contain {
+    object-fit: contain;
+    padding: 16px;
+    background: #f8fafc;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.project-details-button {
+    padding: 9px 13px;
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    border-radius: 10px;
+    background: #eef6ff;
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.project-details-button:hover { background: #dbeafe; }
+
+.project-actions :focus-visible,
+.project-dialog__close:focus-visible,
+.engagement-card:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.project-dialog {
+    width: min(640px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 22px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.project-dialog::backdrop { background: rgba(15, 23, 42, 0.65); }
+
+.project-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+}
+
+.project-dialog__header h2 { margin: 0; font-size: 23px; line-height: 1.35; }
+
+.project-dialog__close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #eef6ff;
+    color: #1d4ed8;
+    cursor: pointer;
+}
+
+.project-dialog__content { padding: 24px; }
+.project-dialog__content p { margin: 0; color: var(--color-muted); line-height: 1.75; }
+
+.about__engagements { margin-top: 24px; }
+.about__engagements h3 { font-size: 14px; color: var(--color-muted); margin: 0 0 12px; }
+.engagements-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.engagement-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 18px;
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.engagement-card:hover { border-color: var(--color-primary); background: #fff; }
+.engagement-card strong { color: #0f172a; font-size: 17px; }
+.engagement-card__role { color: var(--color-primary); font-size: 14px; font-weight: 700; }
+.engagement-card__summary { color: var(--color-muted); font-size: 13px; line-height: 1.5; }
+.engagement-card__link { margin-top: auto; padding-top: 8px; color: var(--color-primary); font-size: 13px; font-weight: 750; }
+
+@media (max-width: 700px) {
+    .engagements-grid { grid-template-columns: minmax(0, 1fr); }
+    .project-dialog__header, .project-dialog__content { padding: 18px; }
+    .project-dialog__header h2 { font-size: 20px; }
 }
