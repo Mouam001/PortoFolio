@@ -35,6 +35,15 @@ export default function HomeView({ profile }) {
                         </a>
                         <a
                             href={profile.cv}
+                            target="_blank"
+                            rel="noopener"
+                            className="btn btn--ghost"
+                            aria-label="Voir le CV (nouvel onglet)"
+                        >
+                            Voir le CV
+                        </a>
+                        <a
+                            href={profile.cv}
                             download
                             className="btn btn--ghost"
                         >
